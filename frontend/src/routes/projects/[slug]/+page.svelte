@@ -2,6 +2,7 @@
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
     import { onMount } from 'svelte';
+    import { SvelteSet } from 'svelte/reactivity';
     import { locale, trans } from '$lib/translations';
     import Prose from '$lib/components/Prose.svelte';
     import type { ProjectItem, ProjectCategory, Media } from '$lib/types/projects';
@@ -42,6 +43,29 @@
 
     function openExternal(url: string) {
         window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Avatars fallback management: probe each avatar URL and drop broken ones
+    const broken_avatars = new SvelteSet<string>();
+
+    $effect(() => {
+        const probes = data.project.partners
+            .filter((partner) => partner.avatar)
+            .map((partner) => {
+                const img = new Image();
+                img.onerror = () => broken_avatars.add(partner.avatar as string);
+                img.src = partner.avatar as string;
+                return img;
+            });
+
+        return () => probes.forEach((img) => (img.onerror = null));
+    });
+
+    function partnerInitials(name: string) {
+        return name
+            .split(/\s+/)
+            .map((word) => word[0])
+            .join('');
     }
 
     function capitalizeStr(str: string) {
@@ -173,10 +197,13 @@
                             >
                                 {#snippet leading()}
                                     <Avatar
-                                        shape="circular"
+                                        shape="rounded"
                                         size="md"
-                                        label={partner.label}
-                                        src={partner.avatar}
+                                        elevation="hard"
+                                        label={partner.label ?? partnerInitials(partner.name)}
+                                        src={partner.avatar && !broken_avatars.has(partner.avatar)
+                                            ? partner.avatar
+                                            : undefined}
                                         alt={partner.name}
                                     />
                                 {/snippet}
