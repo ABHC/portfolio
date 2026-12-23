@@ -2,7 +2,7 @@
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
     import { onMount } from 'svelte';
-    import { locale, trans } from '../../store';
+    import { locale, trans } from '$lib/translations';
     import Prose from '$lib/components/Prose.svelte';
     import type { ProjectItem, ProjectCategory, Media } from '$lib/types/projects';
     import { 

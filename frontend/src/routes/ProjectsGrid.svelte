@@ -2,9 +2,9 @@
     import { TileGrid, Tile, Badge } from '@abhc/spektral-ui';
 
     import {
-        locale,
         adapted_color
     } from './store';
+    import { locale } from '$lib/translations';
 
     import type {
         Columns,

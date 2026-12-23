@@ -1,14 +1,12 @@
 <script lang="ts">
-    import { locale, trans, responsive } from './store';
-    import { translations } from './translations';
-    import type { Locale } from "$lib/types/translations";
+    import { responsive } from './store';
+    import { locale, trans, available_locales } from '$lib/translations';
     import { 
         Popover, 
         Button 
     } from '@abhc/spektral-ui';
 
     let lang_open: boolean = $state(false);
-    let locales: Locale[] = Object.keys(translations) as Locale[];
 
     function getFlagEmoji(lang: string): string {
         switch (lang.toUpperCase()) {
@@ -45,21 +43,19 @@
         </Button>
     {/snippet}
 
-    {#snippet children()}
-        <div class="pop-lang-menu">
-            {#each locales as lang}
-                <Button
-                    variant="flat"
-                    palette="tone"
-                    size="md"
-                    active={lang === $locale}
-                    onclick={() => { $locale = lang; lang_open = false; }}
-                >
-                    {getFlagEmoji(lang)}&nbsp;&nbsp;{lang.toUpperCase()}
-                </Button>
-            {/each}
-        </div>
-    {/snippet}
+    <div class="pop-lang-menu">
+        {#each available_locales as lang (lang)}
+            <Button
+                variant="flat"
+                palette="tone"
+                size="md"
+                active={lang === $locale}
+                onclick={() => { $locale = lang; lang_open = false; }}
+            >
+                {getFlagEmoji(lang)}&nbsp;&nbsp;{lang.toUpperCase()}
+            </Button>
+        {/each}
+    </div>
 </Popover>
 
 <style>

@@ -1,8 +1,7 @@
 // frontend/src/routes/store.ts
 import { derived, writable, type Writable, type Readable, get } from 'svelte/store';
 import { browser } from '$app/env';
-import { translations, available_locales } from './translations';
-import type { Locale, Translation } from "$lib/types/translations";
+import { translations, available_locales, locale, trans } from '$lib/translations';
 import { resumePromise, projectsPromise } from '$lib/utils/projectsLoader';
 import type { ResumeData } from '$lib/types/resume';
 import type { ProjectsData } from '$lib/types/projects';
@@ -184,12 +183,6 @@ async function setInIndexedDB<T>(db: IDBDatabase, key: string, value: T): Promis
 }
 
 /* -----------------------------------------
- * Translations Stores
- * ----------------------------------------- */
-export const locale: Writable<Locale> = writable('en');
-export const trans: Writable<Translation | null> = writable(null);
-
-/* -----------------------------------------
  * Global Stores
  * ----------------------------------------- */
 export const browser_name: Writable<string | null> = writable(null);
@@ -212,7 +205,7 @@ function promiseToStore<T>(promise: Promise<T>): Writable<T | null> {
 export const resume: Writable<ResumeData | null> = promiseToStore(resumePromise);
 export const projects: Writable<ProjectsData | null> = promiseToStore(projectsPromise);
 
-export const tagline: Readable<string[]> = derived(
+export const tagline: Readable<readonly string[]> = derived(
     [resume, locale],
     ([$resume, $locale]) => $resume?.me.tagline[$locale] ?? []
 );
@@ -246,7 +239,7 @@ export const languages_aria_label = derived(
         
         // Utilise availableLocales importé
         const allLanguageNames = available_locales
-            .map(locale => translations[locale]?.language_name)
+            .map(locale => translations[locale]?.meta.language_name)
             .filter((name): name is string => Boolean(name));
         
         return `${availableLanguagesText}: ${allLanguageNames.join(', ')}`;

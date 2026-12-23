@@ -28,6 +28,9 @@ src/lib/data/index.json
 src/lib/data/projects/
 src/lib/data/resume.json
 
-# Production data 
+# Production data
 static/assets/
 !static/assets/.gitkeep
+
+#Other
+/.vscode

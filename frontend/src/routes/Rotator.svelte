@@ -1,6 +1,6 @@
 <script lang="ts">
     interface Props {
-        items: string[];
+        items: readonly string[];
         interval?: number;
         transition?: 'fade' | 'slide' | 'flip';
         pause_on_hover?: boolean;

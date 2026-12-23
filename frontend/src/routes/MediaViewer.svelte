@@ -1,12 +1,12 @@
 <script lang="ts">
 
     import {
-        trans,
         help_modal,
         current_layout,
         error_message,
         catch_error,
     } from "./store";
+    import { trans } from '$lib/translations';
 
     import { onMount } from "svelte";
 

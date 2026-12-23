@@ -7,11 +7,10 @@
     let { profile }: Props = $props();
 
     import { 
-        trans,
-        locale, 
         window_width,
         responsive
     } from './store';
+    import { trans, locale } from '$lib/translations';
     
     import {
         getIcon,

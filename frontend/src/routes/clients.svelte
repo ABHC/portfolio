@@ -1,8 +1,6 @@
 <script lang="ts">
 
-    import { 
-        trans,
-    } from './store';
+    import { trans } from '$lib/translations';
 </script>
 
 <!-- Clients -->

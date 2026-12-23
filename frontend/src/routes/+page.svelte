@@ -7,10 +7,10 @@
     import { Headline, Callout } from '@abhc/spektral-ui';
 
     import {
-        trans,
         languages_aria_label,
         projects
     } from './store';
+    import { trans } from '$lib/translations';
 
     const hardware_projects = $derived($projects?.filter((p) => p.category === 'hardware') ?? []);
     const software_projects = $derived($projects?.filter((p) => p.category === 'software') ?? []);

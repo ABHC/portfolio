@@ -5,8 +5,7 @@
     import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 
-    import { translations } from './translations';
-    import type { Locale } from "$lib/types/translations";
+    import { locale, trans, detectLocale } from '$lib/translations';
     import LogoABHC from '$lib/brand/LogoABHC.svelte';
     import BrandABHC from "$lib/brand/BrandABHC.svelte"
     import LangPopover from './LangPopover.svelte';
@@ -28,14 +27,12 @@
     } from '@abhc/spektral-ui';
 
     import {
-		locale,
-		trans,
 		browser_name,
 		window_width,
 		window_height,
         theme_color,
         responsive,
-        tagline,
+        tagline
 	} from './store';
 
     // Types ----------
@@ -49,7 +46,6 @@
 
 	// ---------- Local state ----------
 	let timestamp: number = $state(0);
-    let locales: Locale[] = Object.keys(translations) as Locale[];
 	let width: number = $state(0);
 	let height: number = $state(0);
     let summary_ids: string[] = $state([]);
@@ -88,30 +84,11 @@
 	// ---------- Lifecycle ----------
 	onMount(async (): Promise<void> => {
 		timestamp = Date.now();
-		await getLocale();
+		$locale = detectLocale();
 		updateScreenSize();
         getInitialTheme();
 		$browser_name = detectBrowser();
 	});
-
-	// ---------- Reactive translations ----------
-	$effect(() => {
-		if ($trans == null || $trans !== translations[$locale]) {
-			$trans = translations[$locale];
-		}
-	});
-
-    function isLocale(lang: string): lang is Locale {
-        return locales.includes(lang as Locale);
-    }
-
-    async function getLocale(): Promise<void> {
-		const userLanguage: string = (navigator.language || 'en').split('-')[0];
-
-        const lang = isLocale(userLanguage) ? userLanguage : 'en';
-		$locale = lang;
-		$trans = translations[lang];
-	}
 
 	// ---------- Other Functions ----------
 

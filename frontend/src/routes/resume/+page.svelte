@@ -26,12 +26,11 @@
 	import type { ResumeData, Job, Language } from '$lib/types/resume';
 
 	import {
-		trans,
-		locale,
 		resume,
 		tagline,
 		adapted_color,
 	} from '../store';
+	import { trans, locale } from '$lib/translations';
 
 	// Constants ---------------------------------------------------------------
 

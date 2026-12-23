@@ -8,9 +8,9 @@
     } from '@abhc/spektral-ui';
 
     import {
-        trans,
         theme_color
     } from './store';
+    import { trans } from '$lib/translations';
 
     let style_open: boolean = $state(false);
     let menu_el: HTMLDivElement | undefined = $state();
