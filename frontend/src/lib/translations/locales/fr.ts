@@ -86,6 +86,7 @@ export default {
 		tags: 'Technologies & Compétences',
 		links: 'En savoir plus',
 		demo_link: 'Démo',
+		website_link: 'Site web',
 		model_link: 'Modèle'
 	},
 	footer: {

@@ -86,6 +86,7 @@ export default {
 		tags: 'Technologies & Skills',
 		links: 'Learn More',
 		demo_link: 'Demo',
+		website_link: 'Website',
 		model_link: 'Model'
 	},
 	footer: {

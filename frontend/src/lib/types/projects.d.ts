@@ -82,6 +82,11 @@ export interface MediaLayoutOutside {
 /** Union type for layout configurations */
 export type MediaLayout = MediaLayoutInside | MediaLayoutOutside
 
+/** Media caption, rendered as markdown via Prose */
+export interface MediaLabel extends LocalizedText {
+    readonly layout?: MediaLayout
+}
+
 /** Video-specific properties */
 export interface VideoProperties {
     readonly autoplay?: boolean
@@ -114,7 +119,7 @@ export type Media = ImageMedia | VideoMedia
   
 /** Links */
 export interface Links {
-    readonly type: 'demo' | 'github' | 'gitlab' | 'npm'
+    readonly type: 'demo' | 'website' | 'github' | 'gitlab' | 'npm'
     readonly url: string
     readonly offline?: boolean
 }

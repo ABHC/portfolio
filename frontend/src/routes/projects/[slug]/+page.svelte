@@ -5,7 +5,7 @@
     import { SvelteSet } from 'svelte/reactivity';
     import { locale, trans } from '$lib/translations';
     import Prose from '$lib/components/Prose.svelte';
-    import type { ProjectItem, ProjectCategory, Media } from '$lib/types/projects';
+    import type { ProjectItem, ProjectCategory, MediaLayout } from '$lib/types/projects';
     import { 
         Headline, 
         Badge, 
@@ -66,6 +66,16 @@
             .split(/\s+/)
             .map((word) => word[0])
             .join('');
+    }
+
+    // Flex placement for inside labels; outside layouts carry no flex props
+    function overlayStyle(layout?: MediaLayout) {
+        const inside = layout?.position === 'inside' ? layout : undefined;
+        return [
+            `flex-direction: ${inside?.['flex-direction'] ?? 'column'}`,
+            `align-items: ${inside?.['align-items'] ?? 'center'}`,
+            `justify-content: ${inside?.['justify-content'] ?? 'center'}`
+        ].join('; ');
     }
 
     function capitalizeStr(str: string) {
@@ -148,13 +158,11 @@
                         {#if media.label}
                             <div
                                 class="media-overlay"
-                                style="
-                                    flex-direction: {media.label.layout?.['flex-direction'] ?? 'column'};
-                                    align-items: {media.label.layout?.['align-items'] ?? 'center'};
-                                    justify-content: {media.label.layout?.['justify-content'] ?? 'center'};
-                                "
+                                style={overlayStyle(media.label.layout)}
                             >
-                                <p>{media.label[$locale]}</p>
+                                <div class="overlay-label">
+                                    <Prose source={media.label[$locale]} />
+                                </div>
                             </div>
                         {/if}
                     {:else if media.type === 'video'}
@@ -291,6 +299,9 @@
                                     <path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/>
                                 </svg>
                                 {capitalizeStr(link.type)}
+                            {:else if link.type === "website"}
+                                <icon class="material-symbols-outlined">language</icon>
+                                {$trans?.projects_gallery.website_link}
                             {:else}
                                 <icon class="material-symbols-outlined">open_in_new</icon>
                                 {$trans?.projects_gallery.demo_link}
@@ -333,13 +344,11 @@
                     {#if media.label && media.label.layout?.position === "inside"}
                         <div
                             class="media-overlay"
-                            style="
-                                flex-direction: {media.label.layout?.['flex-direction'] ?? 'column'};
-                                align-items: {media.label.layout?.['align-items'] ?? 'center'};
-                                justify-content: {media.label.layout?.['justify-content'] ?? 'center'};
-                            "
+                            style={overlayStyle(media.label.layout)}
                         >
-                            <p>{media.label[$locale]}</p>
+                            <div class="overlay-label">
+                                <Prose source={media.label[$locale]} />
+                            </div>
                         </div>
                     {/if}
                 {:else if media.type === 'video'}
@@ -353,9 +362,9 @@
                 {/if}
             </div>
             {#if media.label && media.label.layout?.position === "outside"}
-                <p class="outside-label">
-                    {media.label[$locale]}
-                </p>
+                <div class="outside-label">
+                    <Prose source={media.label[$locale]} />
+                </div>
             {/if}
         {/each}
     </section>
@@ -455,14 +464,6 @@
         gap: 1rem;
     }
 
-    /* Avatar inside ListItem leading slot — orthogonal corners per global aesthetic */
-    .partner-avatar {
-        width: 60px;
-        height: 60px;
-        object-fit: cover;
-        display: block;
-    }
-
     .tags-container {
         display: flex;
         flex-wrap: wrap;
@@ -535,7 +536,7 @@
         pointer-events: none;
     }
 
-    .media-overlay p {
+    .overlay-label {
         padding: 0.75rem 1.25rem;
         background: var(--spk-tone);
         color: var(--spk-text);
