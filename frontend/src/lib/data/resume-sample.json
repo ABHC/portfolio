@@ -124,7 +124,10 @@
             },
             "start": "DCCLIV",
             "end": "DCCLX",
-            "display": true
+            "display": true,
+            "branch": null,
+            "branch_end": null,
+            "branch_start": null
         },
         {
             "position": {
@@ -146,7 +149,10 @@
             },
             "start": "DCCLII",
             "end": "DCCLIV",
-            "display": true
+            "display": true,
+            "branch": 1,
+            "branch_end": "merge",
+            "branch_start": "merge"
         },
         {
             "position": {
@@ -168,7 +174,10 @@
             },
             "start": "DCCL",
             "end": "DCCLII",
-            "display": true
+            "display": true,
+            "branch": null,
+            "branch_end": null,
+            "branch_start": null
         },
         {
             "position": {
@@ -192,7 +201,10 @@
             },
             "start": "DCCXLIX",
             "end": "DCCL",
-            "display": false
+            "display": false,
+            "branch": null,
+            "branch_end": null,
+            "branch_start": null
         }
     ],
     "languages": [

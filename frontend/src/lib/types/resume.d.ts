@@ -51,6 +51,12 @@ export interface Job {
     readonly start: number
     readonly end: number
     readonly display: boolean
+    /** Timeline lane: true = first branch, a number picks the rank; absent = main line */
+    readonly branch?: boolean | number | null
+    /** Links the branch's top (newest) end to the main line */
+    readonly branch_end?: 'stop' | 'merge' | null
+    /** Links the branch's bottom (oldest) end to the main line */
+    readonly branch_start?: 'stop' | 'merge' | null
 }
 
 /** Language proficiency */

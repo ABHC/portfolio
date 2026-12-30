@@ -232,6 +232,9 @@
                             title={job.position[$locale]}
                             meta={meta_str}
                             wide
+                            branch={job.branch ?? false}
+                            end={job.branch_end ?? undefined}
+                            start={job.branch_start ?? undefined}
                         >
                             {#snippet marker()}
                                 <span>{job.start} - {job.end}</span>
